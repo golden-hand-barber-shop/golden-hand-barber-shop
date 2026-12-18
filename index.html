@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="fr" class="scroll-smooth">
+<html lang="ar" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>THE GOLDEN HAND BARBER — Hay Andalouss, Oujda</title>
-  <meta name="description" content="THE GOLDEN HAND BARBER SHOP à Hay Andalouss, Oujda. Coupe Simple 30 DH, Coupe + Traçage 40 DH, Coupe + Gommage 50 DH. Offre Fidélité : 4 Coupes = La 5ème Masque Gratuit." />
+  <meta name="description" content="THE GOLDEN HAND BARBER SHOP f Hay Andalouss, Oujda. 7ssana 3adiya 30 DH, Coupe + Lave-tête 40 DH, Coupe + Gommage 50 DH. Offre Fidélité : 4 Coupat = L-5ème Masque Fabor." />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -162,15 +162,58 @@
       transform: translateY(0);
     }
 
-    /* Loyalty Stamp Button */
-    .loyalty-step {
-      transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    /* Loyalty Progress Slots */
+    .loyalty-slot {
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
     }
 
-    .loyalty-step.active {
+    .loyalty-slot-next {
+      cursor: pointer;
       border-color: #b88a44;
-      background: rgba(197, 155, 95, 0.14);
-      box-shadow: 0 0 12px rgba(197, 155, 95, 0.28);
+      background: rgba(255, 253, 248, 0.96);
+      box-shadow: 0 0 0 2px rgba(197, 155, 95, 0.2), 0 6px 18px rgba(184, 138, 68, 0.16);
+      animation: pulseNextSlot 2.6s ease-in-out infinite;
+    }
+
+    .loyalty-slot-next:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 0 3px rgba(197, 155, 95, 0.35), 0 10px 22px rgba(184, 138, 68, 0.24);
+    }
+
+    .loyalty-slot-filled {
+      background: linear-gradient(145deg, #fffdf8 0%, #f3e6cc 100%);
+      border-color: #b88a44;
+      box-shadow: 0 4px 14px rgba(184, 138, 68, 0.16);
+    }
+
+    .loyalty-slot-locked {
+      background: rgba(244, 241, 234, 0.65);
+      border-color: rgba(197, 155, 95, 0.28);
+      opacity: 0.72;
+      cursor: not-allowed;
+    }
+
+    .loyalty-slot-reward-unlocked {
+      background: linear-gradient(145deg, #c59b5f 0%, #9c7438 100%);
+      border-color: #7e5b27;
+      color: #fffdf8;
+      box-shadow: 0 0 22px rgba(197, 155, 95, 0.55);
+    }
+
+    @keyframes pulseNextSlot {
+      0%, 100% {
+        box-shadow: 0 0 0 2px rgba(197, 155, 95, 0.18), 0 6px 16px rgba(184, 138, 68, 0.14);
+      }
+      50% {
+        box-shadow: 0 0 0 4px rgba(197, 155, 95, 0.36), 0 8px 20px rgba(184, 138, 68, 0.26);
+      }
+    }
+
+    /* Modal Backdrop */
+    .modal-backdrop {
+      background: rgba(20, 18, 15, 0.58);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
     }
   </style>
 </head>
@@ -187,18 +230,18 @@
           </div>
         </a>
         <div class="inline-flex items-center rounded-lg border border-[#c59b5f]/45 bg-white/70 p-0.5 shadow-sm shrink-0" role="group" aria-label="Language switcher">
-          <button type="button" data-lang-btn="fr" class="lang-btn px-1.5 sm:px-2 py-1 rounded-md text-[10px] sm:text-[11px] font-bold transition-all bg-[#c59b5f] text-white cursor-pointer">FR</button>
+          <button type="button" data-lang-btn="fr" class="lang-btn px-1.5 sm:px-2 py-1 rounded-md text-[10px] sm:text-[11px] font-bold transition-all text-[#1d1d1f] hover:text-[#b88a44] cursor-pointer">FR</button>
           <button type="button" data-lang-btn="en" class="lang-btn px-1.5 sm:px-2 py-1 rounded-md text-[10px] sm:text-[11px] font-bold transition-all text-[#1d1d1f] hover:text-[#b88a44] cursor-pointer">EN</button>
-          <button type="button" data-lang-btn="ar" class="lang-btn px-1.5 sm:px-2 py-1 rounded-md text-[10px] sm:text-[11px] font-bold transition-all text-[#1d1d1f] hover:text-[#b88a44] cursor-pointer">AR</button>
+          <button type="button" data-lang-btn="ar" class="lang-btn px-1.5 sm:px-2 py-1 rounded-md text-[10px] sm:text-[11px] font-bold transition-all bg-[#c59b5f] text-white cursor-pointer">AR</button>
         </div>
       </div>
 
-      <!-- Right Menu Links + Réserver + Mobile Menu Toggle -->
+      <!-- Right Menu Links + 7jez + Mobile Menu Toggle -->
       <div class="flex items-center gap-2 sm:gap-5 text-xs sm:text-sm font-medium text-[#1d1d1f] shrink-0">
-        <a href="#accueil" class="hover:text-[#b88a44] transition-colors hidden md:inline" data-i18n="navHome">Accueil</a>
-        <a href="#packs" class="hover:text-[#b88a44] transition-colors hidden md:inline" data-i18n="navPacks">Forfaits</a>
-        <a href="#offres" class="hover:text-[#b88a44] transition-colors hidden md:inline" data-i18n="navOffers">Offres</a>
-        <a href="#contact" class="hover:text-[#b88a44] transition-colors hidden md:inline" data-i18n="navContact">Contact</a>
+        <a href="#accueil" class="hover:text-[#b88a44] transition-colors hidden md:inline" data-i18n="navHome">Ra2issiya</a>
+        <a href="#packs" class="hover:text-[#b88a44] transition-colors hidden md:inline" data-i18n="navPacks">L-Packs</a>
+        <a href="#offres" class="hover:text-[#b88a44] transition-colors hidden md:inline" data-i18n="navOffers">L-3orod</a>
+        <a href="#contact" class="hover:text-[#b88a44] transition-colors hidden md:inline" data-i18n="navContact">Tawassol</a>
         <a
           id="nav-reserver"
           href="https://wa.me/212613238733"
@@ -206,7 +249,7 @@
           class="px-2.5 sm:px-3.5 py-1.5 rounded-lg border border-[#b88a44]/80 text-[#1d1d1f] text-xs sm:text-sm font-semibold hover:bg-[#b88a44] hover:text-white transition-all shadow-[0_0_12px_rgba(197,155,95,0.22)] whitespace-nowrap"
           data-i18n="navBook"
         >
-          Réserver
+          7jez
         </a>
         <button
           type="button"
@@ -225,10 +268,10 @@
     <!-- Mobile Dropdown Navigation -->
     <div id="mobile-menu" class="hidden md:hidden border-t border-[#c59b5f]/20 bg-[#f4f1ea]/98 px-4 py-2.5">
       <div class="flex items-center justify-around text-xs font-semibold text-[#1d1d1f]">
-        <a href="#accueil" class="mobile-nav-link py-1.5 px-2 hover:text-[#b88a44]" data-i18n="navHome">Accueil</a>
-        <a href="#packs" class="mobile-nav-link py-1.5 px-2 hover:text-[#b88a44]" data-i18n="navPacks">Forfaits</a>
-        <a href="#offres" class="mobile-nav-link py-1.5 px-2 hover:text-[#b88a44]" data-i18n="navOffers">Offres</a>
-        <a href="#contact" class="mobile-nav-link py-1.5 px-2 hover:text-[#b88a44]" data-i18n="navContact">Contact</a>
+        <a href="#accueil" class="mobile-nav-link py-1.5 px-2 hover:text-[#b88a44]" data-i18n="navHome">Ra2issiya</a>
+        <a href="#packs" class="mobile-nav-link py-1.5 px-2 hover:text-[#b88a44]" data-i18n="navPacks">L-Packs</a>
+        <a href="#offres" class="mobile-nav-link py-1.5 px-2 hover:text-[#b88a44]" data-i18n="navOffers">L-3orod</a>
+        <a href="#contact" class="mobile-nav-link py-1.5 px-2 hover:text-[#b88a44]" data-i18n="navContact">Tawassol</a>
       </div>
     </div>
   </header>
@@ -240,21 +283,21 @@
     <section id="packs" class="space-y-8 reveal is-visible" aria-labelledby="hero-heading">
       <div class="text-center space-y-2.5">
         <h1 id="hero-heading" data-i18n-html="heroTitle" class="font-display-condensed text-[2rem] sm:text-5xl md:text-[3.4rem] leading-[1.08] text-[#1d1d1f] px-1">
-          COUPE NETTE, CONTOUR <span class="text-[#c59b5f]">PRÉCIS</span>, STYLE <span class="text-[#c59b5f]">PRO</span>
+          7SSANA NQIYA, CONTOUR <span class="text-[#c59b5f]">M9ADD</span>, VIBE <span class="text-[#c59b5f]">PRO</span>
         </h1>
         <p data-i18n="heroSub" class="text-sm sm:text-base text-[#3f3f46] font-medium">
-          Découvrez nos packs &amp; notre offre fidélité
+          Chouf l-packs dyalna w l-offre dyal l-fidélité
         </p>
       </div>
 
       <!-- 3 PACK CARDS -->
       <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
 
-        <!-- Pack 1: COUPE SIMPLE - 30 DH -->
+        <!-- Pack 1: 7SSANA 3ADIYA - 30 DH -->
         <div
           role="button"
           tabindex="0"
-          data-book-service="COUPE SIMPLE - 30 DH"
+          data-service-key="pack1"
           class="book-service-btn gold-shimmer-card p-6 text-center flex flex-col items-center justify-center gap-3 cursor-pointer"
         >
           <!-- Corner Sparkles -->
@@ -278,19 +321,19 @@
 
           <div class="space-y-1">
             <h2 data-i18n-html="pack1Title" class="font-display-condensed text-xl sm:text-[1.35rem] tracking-wide text-[#1d1d1f] sm:whitespace-nowrap">
-              COUPE SIMPLE - <span class="text-[#c59b5f]">30 DH</span>
+              7SSANA 3ADIYA - <span class="text-[#c59b5f]">30 DH</span>
             </h2>
             <p data-i18n="pack1Desc" class="text-xs sm:text-sm text-[#57534e]">
-              Coupe complète &amp; finitions soignées
+              7ssana kamla w finition nqiya
             </p>
           </div>
         </div>
 
-        <!-- Pack 2 (Featured): COUPE + TRAÇAGE - 40 DH -->
+        <!-- Pack 2 (Featured): 7SSANA + LAVE-TÊTE - 40 DH -->
         <div
           role="button"
           tabindex="0"
-          data-book-service="COUPE + TRAÇAGE - 40 DH"
+          data-service-key="pack2"
           class="book-service-btn gold-shimmer-card gold-shimmer-card-featured p-6 text-center flex flex-col items-center justify-center gap-3 cursor-pointer"
         >
           <!-- Corner Sparkles -->
@@ -301,30 +344,30 @@
             <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z"/>
           </svg>
 
-          <!-- Comb & Straight Razor Icon -->
+          <!-- Hair Wash / Water Droplet Icon -->
           <div class="w-11 h-11 flex items-center justify-center text-[#b88a44]">
             <svg class="w-9 h-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M4 16L16 4l4 4L8 20H4v-4z"/>
-              <path d="M13 7l4 4"/>
-              <path d="M7 13l1.5 1.5M9.5 10.5L11 12M12 8l1.5 1.5"/>
+              <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+              <path d="M9.5 14.5a3 3 0 0 0 2.5 2.5"/>
+              <path d="M19 4l.6 1.4L21 6l-1.4.6L19 8l-.6-1.4L17 6l1.4-.6L19 4z" fill="currentColor" stroke="none"/>
             </svg>
           </div>
 
           <div class="space-y-1">
             <h2 data-i18n-html="pack2Title" class="font-display-condensed text-xl sm:text-[1.35rem] tracking-wide text-[#1d1d1f] sm:whitespace-nowrap">
-              COUPE + TRAÇAGE - <span class="text-[#b88a44]">40 DH</span>
+              7SSANA + LAVE-TÊTE - <span class="text-[#b88a44]">40 DH</span>
             </h2>
             <p data-i18n="pack2Desc" class="text-xs sm:text-sm text-[#44403c]">
-              Coupe + traçage net des contours &amp; tempes
+              7ssana + ghssil r-rass b champoing nqi
             </p>
           </div>
         </div>
 
-        <!-- Pack 3: COUPE + GOMMAGE - 50 DH -->
+        <!-- Pack 3: 7SSANA + GOMMAGE - 50 DH -->
         <div
           role="button"
           tabindex="0"
-          data-book-service="COUPE + GOMMAGE - 50 DH"
+          data-service-key="pack3"
           class="book-service-btn gold-shimmer-card p-6 text-center flex flex-col items-center justify-center gap-3 cursor-pointer"
         >
           <!-- Corner Sparkles -->
@@ -347,18 +390,18 @@
 
           <div class="space-y-1">
             <h2 data-i18n-html="pack3Title" class="font-display-condensed text-xl sm:text-[1.35rem] tracking-wide text-[#1d1d1f] sm:whitespace-nowrap">
-              COUPE + GOMMAGE - <span class="text-[#c59b5f]">50 DH</span>
+              7SSANA + GOMMAGE - <span class="text-[#c59b5f]">50 DH</span>
             </h2>
             <p data-i18n="pack3Desc" class="text-xs sm:text-sm text-[#57534e]">
-              Coupe + gommage visage rafraîchissant
+              7ssana + gommage nqi l-wjah
             </p>
           </div>
         </div>
       </div>
 
-      <!-- 2. OFFRE FIDÉLITÉ CARD -->
-      <div id="offres" class="max-w-xl mx-auto space-y-5 pt-1">
-        <div class="gold-shimmer-card gold-shimmer-card-featured px-3.5 sm:px-8 py-5 text-center space-y-4">
+      <!-- 2. CUSTOMER LOYALTY SYSTEM (5-SLOT PROGRESS TABLE) -->
+      <div id="offres" class="max-w-3xl mx-auto space-y-5 pt-1">
+        <div class="gold-shimmer-card gold-shimmer-card-featured px-4 sm:px-7 py-6 space-y-5">
           <!-- Sparkles on Loyalty Card -->
           <svg class="edge-sparkle -top-2 right-6" viewBox="0 0 24 24" fill="#c59b5f" aria-hidden="true">
             <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z"/>
@@ -367,50 +410,80 @@
             <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z"/>
           </svg>
 
-          <h2 data-i18n-html="loyaltyTitle" class="font-display-condensed text-xl sm:text-2xl tracking-wide text-[#1d1d1f]">
-            OFFRE FIDÉLITÉ : 4 COUPES = LA <span class="text-[#b88a44]">5ÈME MASQUE GRATUIT</span>
-          </h2>
-
-          <!-- 5 Visit Circles -->
-          <div class="grid grid-cols-5 gap-1 sm:gap-4 items-start justify-items-center pt-1" role="group" aria-label="Suivi fidélité 4 coupes + 5ème masque gratuit">
-            <button type="button" data-stamp="1" class="loyalty-step active flex flex-col items-center gap-1 sm:gap-1.5 p-1 sm:p-1.5 rounded-xl border border-transparent cursor-pointer">
-              <span class="w-8 h-8 sm:w-10 sm:h-10 rounded-full border-2 border-[#c59b5f] flex items-center justify-center text-[#b88a44] bg-white/75">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-              </span>
-              <span class="text-xs font-semibold text-[#1d1d1f]">1</span>
-            </button>
-
-            <button type="button" data-stamp="2" class="loyalty-step active flex flex-col items-center gap-1 sm:gap-1.5 p-1 sm:p-1.5 rounded-xl border border-transparent cursor-pointer">
-              <span class="w-8 h-8 sm:w-10 sm:h-10 rounded-full border-2 border-[#c59b5f] flex items-center justify-center text-[#b88a44] bg-white/75">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-              </span>
-              <span class="text-xs font-semibold text-[#1d1d1f]">2</span>
-            </button>
-
-            <button type="button" data-stamp="3" class="loyalty-step active flex flex-col items-center gap-1 sm:gap-1.5 p-1 sm:p-1.5 rounded-xl border border-transparent cursor-pointer">
-              <span class="w-8 h-8 sm:w-10 sm:h-10 rounded-full border-2 border-[#c59b5f] flex items-center justify-center text-[#b88a44] bg-white/75">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-              </span>
-              <span class="text-xs font-semibold text-[#1d1d1f]">3</span>
-            </button>
-
-            <button type="button" data-stamp="4" class="loyalty-step active flex flex-col items-center gap-1 sm:gap-1.5 p-1 sm:p-1.5 rounded-xl border border-transparent cursor-pointer">
-              <span class="w-8 h-8 sm:w-10 sm:h-10 rounded-full border-2 border-[#c59b5f] flex items-center justify-center text-[#b88a44] bg-white/75">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-              </span>
-              <span class="text-xs font-semibold text-[#1d1d1f]">4</span>
-            </button>
-
-            <button type="button" data-stamp="5" class="loyalty-step flex flex-col items-center gap-1 sm:gap-1.5 p-1 sm:p-1.5 rounded-xl border border-transparent cursor-pointer">
-              <span class="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-[#c59b5f] flex items-center justify-center text-white shadow-[0_0_14px_rgba(197,155,95,0.5)]">
-                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
-              </span>
-              <span data-i18n-html="loyaltyFreeMask" class="text-[10px] leading-tight font-bold text-[#1d1d1f] uppercase">Masque<br/>Gratuit</span>
-            </button>
+          <!-- Loyalty Header -->
+          <div class="text-center space-y-1.5">
+            <h2 data-i18n-html="loyaltyTitle" class="font-display-condensed text-2xl sm:text-3xl tracking-wide text-[#1d1d1f]">
+              OFFRE FIDÉLITÉ : 7SSEN 4 COUPAT = L-<span class="text-[#b88a44]">5ÈME MASQUE FABOR</span>
+            </h2>
+            <p data-i18n="loyaltySubtitle" class="text-xs sm:text-sm text-[#57534e]">
+              Kulla ma tkemmel 7ssana, kliki 3la l-khana l-khawya li jaya w dkhoul smitak f WhatsApp.
+            </p>
           </div>
-          <p id="loyalty-status-text" class="text-[11px] font-medium text-[#78592b]">
-            4 coupes complétées · 5ème Masque Gratuit prêt !
-          </p>
+
+          <!-- Progress Bar & Counter -->
+          <div class="space-y-1.5 max-w-md mx-auto">
+            <div class="flex items-center justify-between text-xs font-semibold text-[#6b4f24]">
+              <span data-i18n="loyaltyProgressLabel">Ta9addom dyalek</span>
+              <span id="loyalty-counter-text">0 / 5</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-white/75 border border-[#c59b5f]/35 overflow-hidden">
+              <div
+                id="loyalty-progress-bar"
+                class="h-full rounded-full bg-gradient-to-r from-[#e7c98a] via-[#c59b5f] to-[#9c7438] transition-all duration-500"
+                style="width: 0%"
+              ></div>
+            </div>
+          </div>
+
+          <!-- 5-Slot Progress Table / Grid (Responsive: stacked rows on mobile, 5-column table on md+) -->
+          <div class="overflow-hidden rounded-xl border border-[#c59b5f]/40 bg-white/50">
+            <div class="hidden md:grid md:grid-cols-5 bg-[#c59b5f]/15 border-b border-[#c59b5f]/30 text-[11px] font-bold uppercase tracking-wider text-[#6b4f24] text-center">
+              <div class="py-2 border-r border-[#c59b5f]/25" data-i18n="slotCol1">Coupe 1</div>
+              <div class="py-2 border-r border-[#c59b5f]/25" data-i18n="slotCol2">Coupe 2</div>
+              <div class="py-2 border-r border-[#c59b5f]/25" data-i18n="slotCol3">Coupe 3</div>
+              <div class="py-2 border-r border-[#c59b5f]/25" data-i18n="slotCol4">Coupe 4</div>
+              <div class="py-2" data-i18n="slotCol5">Coupe 5 ★</div>
+            </div>
+            <div id="loyalty-slots-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-2.5 p-3">
+              <!-- Populated dynamically by JS -->
+            </div>
+          </div>
+
+          <!-- Dynamic Status + Reward Unlocked Banner -->
+          <div class="text-center space-y-3">
+            <p id="loyalty-status-text" class="text-xs sm:text-sm font-medium text-[#6b4f24]">
+              Bda b l-khana ra9m 1 bach tsajjel awel 7ssana dyalek.
+            </p>
+
+            <!-- Reward Claim Banner (Hidden until Slot 5 is filled) -->
+            <div id="loyalty-reward-banner" class="hidden max-w-md mx-auto p-3.5 rounded-xl bg-gradient-to-r from-[#f6ecda] via-[#fffdf8] to-[#f6ecda] border border-[#b88a44] shadow-md space-y-2.5">
+              <div class="text-sm font-bold text-[#1d1d1f]" data-i18n="rewardBannerTitle">
+                🎁 Mabrouk! Masque Fabor mftou7!
+              </div>
+              <p class="text-xs text-[#57534e]" data-i18n="rewardBannerSub">
+                Sift l-message f WhatsApp bach tréservi l-masque fabor m3a Saïf.
+              </p>
+              <button
+                type="button"
+                id="btn-claim-reward"
+                class="btn-dark-gold w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg text-xs font-semibold cursor-pointer"
+              >
+                <span data-i18n="rewardClaimBtn">Sift message dyal Masque Fabor</span>
+              </button>
+            </div>
+
+            <!-- Reset Card Button (Shown when >= 1 slot filled, asks confirmation in-page) -->
+            <div id="loyalty-reset-wrap" class="hidden pt-1">
+              <button
+                type="button"
+                id="btn-reset-loyalty"
+                class="text-[11px] font-medium text-[#78592b] underline underline-offset-2 hover:text-[#1d1d1f] transition-colors cursor-pointer"
+                data-i18n="loyaltyResetBtn"
+              >
+                Bda carta jdida (0/5)
+              </button>
+            </div>
+          </div>
         </div>
 
         <!-- Primary WhatsApp Pill CTA -->
@@ -424,7 +497,7 @@
             <svg class="w-5 h-5 text-[#e7c98a]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.79 14.08c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.91-1.26-4.81-4.2-4.96-4.39-.14-.19-1.18-1.57-1.18-3s.75-2.13 1.02-2.42c.27-.29.59-.36.79-.36.2 0 .39 0 .56.01.18.01.42-.07.66.5.24.59.82 2.01.89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/>
             </svg>
-            <span data-i18n="ctaWhatsapp">Réserver sur WhatsApp</span>
+            <span data-i18n="ctaWhatsapp">7jez f WhatsApp</span>
           </a>
         </div>
       </div>
@@ -434,9 +507,9 @@
     <section id="contact" class="max-w-2xl mx-auto space-y-4 pt-2 reveal" aria-labelledby="contact-heading">
       <div class="text-center space-y-1">
         <h2 id="contact-heading" data-i18n-html="contactHeading" class="font-display-condensed text-2xl sm:text-3xl tracking-wide text-[#1d1d1f]">
-          NOS RÉSEAUX &amp; <span class="text-[#c59b5f]">CONTACT</span>
+          L-7ISSABAT DYALNA &amp; <span class="text-[#c59b5f]">TAWASSOL</span>
         </h2>
-        <p data-i18n="contactSub" class="text-xs text-[#57534e]">Hay Andalouss, Oujda · Service à domicile disponible</p>
+        <p data-i18n="contactSub" class="text-xs text-[#57534e]">Hay Andalouss, Oujda · Khadma f dar kayna</p>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
@@ -459,7 +532,7 @@
             </div>
           </div>
           <span class="px-3 py-1 rounded-full bg-[#c59b5f]/15 border border-[#c59b5f]/45 text-[#8a6328] text-xs font-semibold" data-i18n="btnContact">
-            Contacter
+            Tawassol
           </span>
         </a>
 
@@ -482,7 +555,7 @@
             </div>
           </div>
           <span class="px-3 py-1 rounded-full bg-[#c59b5f]/15 border border-[#c59b5f]/45 text-[#8a6328] text-xs font-semibold" data-i18n="btnFollow">
-            Suivre
+            Tab3na
           </span>
         </a>
 
@@ -505,7 +578,7 @@
             </div>
           </div>
           <span class="px-3 py-1 rounded-full bg-[#c59b5f]/15 border border-[#c59b5f]/45 text-[#8a6328] text-xs font-semibold" data-i18n="btnFollow">
-            Suivre
+            Tab3na
           </span>
         </a>
       </div>
@@ -518,16 +591,129 @@
         GOLDEN HAND BARBER SHOP
       </div>
       <p class="text-xs italic text-[#57534e]">"Your Style, Our Signature."</p>
-      <p data-i18n="footerLoc" class="text-xs text-[#78716c]">Oujda – Hay Andalouss, Maroc</p>
+      <p data-i18n="footerLoc" class="text-xs text-[#78716c]">Oujda – Hay Andalouss, L-Maghrib</p>
     </footer>
   </main>
+
+  <!-- In-Page Modal: Register Completed Haircut with Customer's WhatsApp Name -->
+  <div
+    id="loyalty-modal"
+    class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="loyalty-modal-title"
+  >
+    <div class="w-full max-w-sm rounded-2xl bg-[#faf8f3] border-2 border-[#c59b5f]/70 shadow-2xl p-5 sm:p-6 space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h3 id="loyalty-modal-title" class="font-display-condensed text-2xl text-[#1d1d1f]">
+            Sajjel L-7ssana Ra9m 1
+          </h3>
+          <p id="loyalty-modal-sub" class="text-xs text-[#57534e] mt-0.5" data-i18n="modalSub">
+            Dkhel smitak li 3andek f WhatsApp bach ttsajjel f l-khana.
+          </p>
+        </div>
+        <button
+          type="button"
+          id="loyalty-modal-close"
+          aria-label="Close"
+          class="p-1 rounded-lg text-[#57534e] hover:text-[#1d1d1f] hover:bg-black/5 cursor-pointer"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <form id="loyalty-form" class="space-y-3.5" novalidate>
+        <div class="space-y-1">
+          <label for="wa-name-input" class="block text-xs font-semibold text-[#1d1d1f]" data-i18n="modalNameLabel">
+            Smitak f WhatsApp
+          </label>
+          <input
+            type="text"
+            id="wa-name-input"
+            maxlength="40"
+            autocomplete="name"
+            placeholder="Matalan: Youssef / Amine..."
+            class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#c59b5f]/60 text-sm text-[#1d1d1f] focus:outline-none focus:ring-2 focus:ring-[#c59b5f]/50"
+          />
+        </div>
+
+        <label class="flex items-start gap-2.5 text-xs text-[#44403c] cursor-pointer select-none">
+          <input
+            type="checkbox"
+            id="confirm-cut-checkbox"
+            class="mt-0.5 w-4 h-4 accent-[#b88a44] rounded shrink-0 cursor-pointer"
+          />
+          <span data-i18n="modalConfirmLabel">
+            Kan2akked bli kmmelt had l-7ssana f Golden Hand Barber Shop.
+          </span>
+        </label>
+
+        <p id="loyalty-form-error" class="hidden text-xs font-medium text-red-600"></p>
+
+        <div class="flex items-center gap-2.5 pt-1">
+          <button
+            type="button"
+            id="loyalty-modal-cancel"
+            class="flex-1 py-2.5 px-4 rounded-xl border border-[#c59b5f]/40 bg-white text-xs font-semibold text-[#57534e] hover:text-[#1d1d1f] cursor-pointer"
+            data-i18n="modalCancel"
+          >
+            Ilgha2
+          </button>
+          <button
+            type="submit"
+            class="btn-dark-gold flex-1 py-2.5 px-4 rounded-xl text-xs font-semibold cursor-pointer"
+            data-i18n="modalSubmit"
+          >
+            Sajjel
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- In-Page Modal: Confirm Reset Loyalty Card -->
+  <div
+    id="reset-modal"
+    class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="reset-modal-title"
+  >
+    <div class="w-full max-w-xs rounded-2xl bg-[#faf8f3] border-2 border-[#c59b5f]/70 shadow-2xl p-5 text-center space-y-4">
+      <h3 id="reset-modal-title" class="font-display-condensed text-2xl text-[#1d1d1f]" data-i18n="resetTitle">
+        Bda carta jdida?
+      </h3>
+      <p class="text-xs text-[#57534e]" data-i18n="resetSub">
+        Ghadi ytms7ou ga3 l-khanat bach tbda mn 0/5.
+      </p>
+      <div class="flex items-center gap-2.5">
+        <button
+          type="button"
+          id="reset-modal-cancel"
+          class="flex-1 py-2.5 px-3 rounded-xl border border-[#c59b5f]/40 bg-white text-xs font-semibold text-[#57534e] cursor-pointer"
+          data-i18n="modalCancel"
+        >
+          Ilgha2
+        </button>
+        <button
+          type="button"
+          id="reset-modal-confirm"
+          class="btn-dark-gold flex-1 py-2.5 px-3 rounded-xl text-xs font-semibold cursor-pointer"
+          data-i18n="resetConfirm"
+        >
+          Iyeh, bda
+        </button>
+      </div>
+    </div>
+  </div>
 
   <!-- Subtle In-Page Toast -->
   <div
     id="app-toast"
     role="status"
     aria-live="polite"
-    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-[#1d1d1f] text-[#f6ecda] border border-[#c59b5f]/60 text-xs shadow-xl opacity-0 pointer-events-none transition-opacity duration-300"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-[#1d1d1f] text-[#f6ecda] border border-[#c59b5f]/60 text-xs shadow-xl opacity-0 pointer-events-none transition-opacity duration-300 text-center max-w-[90vw]"
   ></div>
 
   <script>
@@ -550,13 +736,204 @@
       logoImageUrl: ""
     };
 
+    // Exact WhatsApp Booking Message (Coupe 30 DH)
+    const WA_BOOKING_DEFAULT_MSG =
+      "Salam Saïf, labas 3lik?\nBghit nréservi m3ak rendez-vous 3la 7sab coupe (30 DH).\nGoli imta tkon disponible, lay7afdek.";
+
+    // Exact WhatsApp 5th Haircut Reward Message
+    const WA_REWARD_MSG =
+      "Salam Saïf, labas 3lik? 👋\nRah wsselt l coupe 5 f l’offre fidélité ✂️✨, y3ni 3ndi l7e9 f masque fabor 🧖‍♂️🎁.\nGoli imta tkon disponible bach nréservi m3ak. Choukran! 🙏";
+
+    // Storage keys (v2 ensures Darija is default for new visitors)
+    const LANG_STORAGE_KEY = "gh_lang_v2";
+    const LOYALTY_STORAGE_KEY = "gh_loyalty_v1";
+
+    let currentLang = "ar";
+    let loyaltySlots = []; // Array of { slot: 1..5, name: string, date: string }
+    let savedWaName = "";
+    let pendingSlotNumber = null;
+
+    const TRANSLATIONS = {
+      ar: {
+        navHome: "Ra2issiya",
+        navPacks: "L-Packs",
+        navOffers: "L-3orod",
+        navContact: "Tawassol",
+        navBook: "7jez",
+        heroTitle: '7SSANA NQIYA, CONTOUR <span class="text-[#c59b5f]">M9ADD</span>, VIBE <span class="text-[#c59b5f]">PRO</span>',
+        heroSub: "Chouf l-packs dyalna w l-offre dyal l-fidélité",
+        pack1Title: '7SSANA 3ADIYA - <span class="text-[#c59b5f]">30 DH</span>',
+        pack1Desc: "7ssana kamla w finition nqiya",
+        pack2Title: '7SSANA + LAVE-TÊTE - <span class="text-[#b88a44]">40 DH</span>',
+        pack2Desc: "7ssana + ghssil r-rass b champoing nqi",
+        pack3Title: '7SSANA + GOMMAGE - <span class="text-[#c59b5f]">50 DH</span>',
+        pack3Desc: "7ssana + gommage nqi l-wjah",
+        loyaltyTitle: 'OFFRE FIDÉLITÉ : 7SSEN 4 COUPAT = L-<span class="text-[#b88a44]">5ÈME MASQUE FABOR</span>',
+        loyaltySubtitle: "Kulla ma tkemmel 7ssana, kliki 3la l-khana l-khawya li jaya w dkhoul smitak f WhatsApp.",
+        loyaltyProgressLabel: "Ta9addom dyalek",
+        slotCol1: "Coupe 1",
+        slotCol2: "Coupe 2",
+        slotCol3: "Coupe 3",
+        slotCol4: "Coupe 4",
+        slotCol5: "Coupe 5 ★",
+        slotEmpty: "Khawya",
+        slotTapNext: "Kliki bach tsajjel",
+        slotLocked: "M9foula",
+        slotRewardLabel: "Masque Fabor",
+        status0: "Bda b l-khana ra9m 1 bach tsajjel awel 7ssana dyalek.",
+        statusProgress: (n) => `${n} / 5 7ssanat msajjlin · Khana ra9m ${n + 1} hiya li jaya.`,
+        statusDone: "5 / 5! Mabrouk, l-masque fabor mftou7!",
+        rewardBannerTitle: "🎁 Mabrouk! Masque Fabor mftou7!",
+        rewardBannerSub: "Sift l-message f WhatsApp bach tréservi l-masque fabor m3a Saïf.",
+        rewardClaimBtn: "Sift message dyal Masque Fabor",
+        loyaltyResetBtn: "Bda carta jdida (0/5)",
+        modalTitle: (n) => `Sajjel L-7ssana Ra9m ${n}`,
+        modalSub: "Dkhel smitak li 3andek f WhatsApp bach ttsajjel f l-khana.",
+        modalNameLabel: "Smitak f WhatsApp",
+        modalNamePlaceholder: "Matalan: Youssef / Amine...",
+        modalConfirmLabel: "Kan2akked bli kmmelt had l-7ssana f Golden Hand Barber Shop.",
+        modalCancel: "Ilgha2",
+        modalSubmit: "Sajjel",
+        errEmptyName: "3afak dkhel smitak f WhatsApp.",
+        errNotConfirmed: "3afak cocher l-kaze bach t2akked l-7ssana.",
+        resetTitle: "Bda carta jdida?",
+        resetSub: "Ghadi ytms7ou ga3 l-khanat bach tbda mn 0/5.",
+        resetConfirm: "Iyeh, bda",
+        toastSeqLocked: (next) => `Ma t9derch tfout khana! Sajjel khana ra9m ${next} l-owel.`,
+        toastAlreadyFilled: "Had l-khana deja msajjla.",
+        toastSavedSlot: (n) => `Ttsajjlat l-7ssana ra9m ${n}!`,
+        toastCardReset: "Carta jdida (0/5) wajda!",
+        ctaWhatsapp: "7jez f WhatsApp",
+        contactHeading: 'L-7ISSABAT DYALNA & <span class="text-[#c59b5f]">TAWASSOL</span>',
+        contactSub: "Hay Andalouss, Oujda · Khadma f dar kayna",
+        btnContact: "Tawassol",
+        btnFollow: "Tab3na",
+        footerLoc: "Oujda – Hay Andalouss, L-Maghrib",
+        openingMsg: (lbl) => `Kayt7all ${lbl}...`
+      },
+      fr: {
+        navHome: "Accueil",
+        navPacks: "Forfaits",
+        navOffers: "Offres",
+        navContact: "Contact",
+        navBook: "Réserver",
+        heroTitle: 'COUPE NETTE, CONTOUR <span class="text-[#c59b5f]">PRÉCIS</span>, STYLE <span class="text-[#c59b5f]">PRO</span>',
+        heroSub: "Découvrez nos forfaits et notre offre fidélité",
+        pack1Title: 'COUPE SIMPLE - <span class="text-[#c59b5f]">30 DH</span>',
+        pack1Desc: "Coupe complète et finitions soignées",
+        pack2Title: 'COUPE + LAVE-TÊTE - <span class="text-[#b88a44]">40 DH</span>',
+        pack2Desc: "Coupe et lavage des cheveux rafraîchissant",
+        pack3Title: 'COUPE + GOMMAGE - <span class="text-[#c59b5f]">50 DH</span>',
+        pack3Desc: "Coupe et gommage visage rafraîchissant",
+        loyaltyTitle: 'OFFRE FIDÉLITÉ : 4 COUPES = LA <span class="text-[#b88a44]">5ÈME MASQUE GRATUIT</span>',
+        loyaltySubtitle: "Après chaque coupe effectuée, cliquez sur la prochaine case vide et entrez votre nom WhatsApp.",
+        loyaltyProgressLabel: "Votre progression",
+        slotCol1: "Coupe 1",
+        slotCol2: "Coupe 2",
+        slotCol3: "Coupe 3",
+        slotCol4: "Coupe 4",
+        slotCol5: "Coupe 5 ★",
+        slotEmpty: "Vide",
+        slotTapNext: "Cliquer pour valider",
+        slotLocked: "Verrouillée",
+        slotRewardLabel: "Masque Gratuit",
+        status0: "Commencez par la case 1 pour enregistrer votre première coupe.",
+        statusProgress: (n) => `${n} / 5 coupes enregistrées · La case ${n + 1} est la suivante.`,
+        statusDone: "5 / 5 ! Félicitations, votre masque gratuit est débloqué !",
+        rewardBannerTitle: "🎁 Félicitations ! Masque Gratuit débloqué !",
+        rewardBannerSub: "Envoyez le message sur WhatsApp pour réserver votre masque gratuit avec Saïf.",
+        rewardClaimBtn: "Envoyer le message de récompense",
+        loyaltyResetBtn: "Nouvelle carte (0/5)",
+        modalTitle: (n) => `Enregistrer la coupe n°${n}`,
+        modalSub: "Entrez votre vrai nom WhatsApp pour valider cette case.",
+        modalNameLabel: "Votre nom WhatsApp",
+        modalNamePlaceholder: "Ex : Youssef / Amine...",
+        modalConfirmLabel: "Je confirme avoir effectué cette coupe chez Golden Hand Barber Shop.",
+        modalCancel: "Annuler",
+        modalSubmit: "Valider",
+        errEmptyName: "Veuillez entrer votre nom WhatsApp.",
+        errNotConfirmed: "Veuillez cocher la case pour confirmer la coupe.",
+        resetTitle: "Commencer une nouvelle carte ?",
+        resetSub: "Toutes les cases seront effacées pour repartir à 0/5.",
+        resetConfirm: "Oui, réinitialiser",
+        toastSeqLocked: (next) => `Impossible de sauter une étape. Validez d'abord la case ${next}.`,
+        toastAlreadyFilled: "Cette case est déjà enregistrée.",
+        toastSavedSlot: (n) => `Coupe n°${n} enregistrée !`,
+        toastCardReset: "Nouvelle carte (0/5) prête !",
+        ctaWhatsapp: "Réserver sur WhatsApp",
+        contactHeading: 'NOS RÉSEAUX ET <span class="text-[#c59b5f]">CONTACT</span>',
+        contactSub: "Hay Andalouss, Oujda · Service à domicile disponible",
+        btnContact: "Contacter",
+        btnFollow: "Suivre",
+        footerLoc: "Oujda – Hay Andalouss, Maroc",
+        openingMsg: (lbl) => `Ouverture de ${lbl}...`
+      },
+      en: {
+        navHome: "Home",
+        navPacks: "Packs",
+        navOffers: "Offers",
+        navContact: "Contact",
+        navBook: "Book",
+        heroTitle: 'CLEAN CUT, SHARP <span class="text-[#c59b5f]">LINEUP</span>, PRO <span class="text-[#c59b5f]">VIBE</span>',
+        heroSub: "Discover our packs & loyalty offer",
+        pack1Title: 'SIMPLE HAIRCUT - <span class="text-[#c59b5f]">30 DH</span>',
+        pack1Desc: "Full haircut & clean finishing",
+        pack2Title: 'HAIRCUT + HAIR WASH - <span class="text-[#b88a44]">40 DH</span>',
+        pack2Desc: "Haircut & refreshing hair wash",
+        pack3Title: 'HAIRCUT + SCRUB - <span class="text-[#c59b5f]">50 DH</span>',
+        pack3Desc: "Haircut + refreshing facial scrub",
+        loyaltyTitle: 'LOYALTY OFFER: 4 HAIRCUTS = <span class="text-[#b88a44]">5TH FREE FACE MASK</span>',
+        loyaltySubtitle: "After each haircut, tap the next empty slot and enter your WhatsApp name.",
+        loyaltyProgressLabel: "Your progress",
+        slotCol1: "Cut 1",
+        slotCol2: "Cut 2",
+        slotCol3: "Cut 3",
+        slotCol4: "Cut 4",
+        slotCol5: "Cut 5 ★",
+        slotEmpty: "Empty",
+        slotTapNext: "Tap to register",
+        slotLocked: "Locked",
+        slotRewardLabel: "Free Mask",
+        status0: "Start with slot 1 to register your first haircut.",
+        statusProgress: (n) => `${n} / 5 haircuts registered · Slot ${n + 1} is next.`,
+        statusDone: "5 / 5! Congratulations, your free face mask is unlocked!",
+        rewardBannerTitle: "🎁 Congratulations! Free Face Mask Unlocked!",
+        rewardBannerSub: "Send the message on WhatsApp to claim your free face mask with Saïf.",
+        rewardClaimBtn: "Send Free Mask WhatsApp Message",
+        loyaltyResetBtn: "Start new card (0/5)",
+        modalTitle: (n) => `Register Haircut #${n}`,
+        modalSub: "Enter your real WhatsApp name to fill this slot.",
+        modalNameLabel: "Your WhatsApp Name",
+        modalNamePlaceholder: "e.g. Youssef / Amine...",
+        modalConfirmLabel: "I confirm that this haircut was completed at Golden Hand Barber Shop.",
+        modalCancel: "Cancel",
+        modalSubmit: "Save",
+        errEmptyName: "Please enter your WhatsApp name.",
+        errNotConfirmed: "Please check the box to confirm your haircut.",
+        resetTitle: "Start a new loyalty card?",
+        resetSub: "All slots will be cleared back to 0/5.",
+        resetConfirm: "Yes, reset",
+        toastSeqLocked: (next) => `You cannot skip slots. Please fill slot ${next} first.`,
+        toastAlreadyFilled: "This slot is already completed.",
+        toastSavedSlot: (n) => `Haircut #${n} saved!`,
+        toastCardReset: "New card (0/5) is ready!",
+        ctaWhatsapp: "Book on WhatsApp",
+        contactHeading: 'OUR SOCIALS & <span class="text-[#c59b5f]">CONTACT</span>',
+        contactSub: "Hay Andalouss, Oujda · Home service available",
+        btnContact: "Chat",
+        btnFollow: "Follow",
+        footerLoc: "Oujda – Hay Andalouss, Morocco",
+        openingMsg: (lbl) => `Opening ${lbl}...`
+      }
+    };
+
     function initShopConfig() {
       document.getElementById("display-whatsapp").textContent = SHOP_CONFIG.whatsappDisplay;
       document.getElementById("display-instagram").textContent = `@${SHOP_CONFIG.instagramUsername}`;
       document.getElementById("display-tiktok").textContent = `@${SHOP_CONFIG.tiktokUsername}`;
 
       const waBase = `https://wa.me/${SHOP_CONFIG.whatsappDigits}`;
-      const bookUrl = `${waBase}?text=${encodeURIComponent("Salam Golden Hand Barber Shop, je veux réserver un rendez-vous.")}`;
+      const bookUrl = `${waBase}?text=${encodeURIComponent(WA_BOOKING_DEFAULT_MSG)}`;
       document.getElementById("btn-whatsapp").href = waBase;
       document.getElementById("btn-book-now").href = bookUrl;
       document.getElementById("nav-reserver").href = bookUrl;
@@ -574,7 +951,7 @@
       toastTimer = setTimeout(() => {
         el.classList.remove("opacity-100");
         el.classList.add("opacity-0");
-      }, 2400);
+      }, 2800);
     }
 
     function openNativeWithFallback(nativeUri, fallbackUrl, label) {
@@ -631,7 +1008,7 @@
           if (platform === "whatsapp") {
             openWhatsApp("");
           } else if (platform === "whatsapp-booking") {
-            openWhatsApp(TRANSLATIONS[currentLang].waBookMsg);
+            openWhatsApp(WA_BOOKING_DEFAULT_MSG);
           } else if (platform === "instagram") {
             openInstagram();
           } else if (platform === "tiktok") {
@@ -642,8 +1019,7 @@
 
       document.querySelectorAll(".book-service-btn").forEach((card) => {
         const triggerBook = () => {
-          const service = card.getAttribute("data-book-service");
-          openWhatsApp(TRANSLATIONS[currentLang].waServiceMsg(service));
+          openWhatsApp(WA_BOOKING_DEFAULT_MSG);
         };
         card.addEventListener("click", triggerBook);
         card.addEventListener("keydown", (e) => {
@@ -655,153 +1031,297 @@
       });
     }
 
-    function initLoyaltyPreview() {
-      const stamps = document.querySelectorAll(".loyalty-step");
-
-      function setVisits(count) {
-        currentVisits = count;
-        stamps.forEach((btn) => {
-          const num = parseInt(btn.getAttribute("data-stamp"), 10);
-          if (num <= count) {
-            btn.classList.add("active");
-          } else {
-            btn.classList.remove("active");
+    /**
+     * =========================================================================
+     * PERSISTENT 5-SLOT CUSTOMER LOYALTY SYSTEM
+     * =========================================================================
+     */
+    function loadLoyaltyState() {
+      try {
+        const raw = localStorage.getItem(LOYALTY_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed.slots)) {
+            loyaltySlots = parsed.slots.slice(0, 5);
           }
-        });
-        updateLoyaltyText();
+          if (typeof parsed.lastWaName === "string") {
+            savedWaName = parsed.lastWaName;
+          }
+        }
+      } catch (e) {
+        loyaltySlots = [];
+      }
+    }
+
+    function saveLoyaltyState() {
+      try {
+        localStorage.setItem(
+          LOYALTY_STORAGE_KEY,
+          JSON.stringify({
+            slots: loyaltySlots,
+            lastWaName: savedWaName
+          })
+        );
+      } catch (e) {}
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function renderLoyaltySlots() {
+      const t = TRANSLATIONS[currentLang];
+      const grid = document.getElementById("loyalty-slots-grid");
+      const counter = document.getElementById("loyalty-counter-text");
+      const bar = document.getElementById("loyalty-progress-bar");
+      const statusText = document.getElementById("loyalty-status-text");
+      const rewardBanner = document.getElementById("loyalty-reward-banner");
+      const resetWrap = document.getElementById("loyalty-reset-wrap");
+
+      const completed = loyaltySlots.length;
+      const nextSlot = completed < 5 ? completed + 1 : null;
+
+      counter.textContent = `${completed} / 5`;
+      bar.style.width = `${(completed / 5) * 100}%`;
+
+      if (completed === 0) {
+        statusText.textContent = t.status0;
+      } else if (completed < 5) {
+        statusText.textContent = t.statusProgress(completed);
+      } else {
+        statusText.textContent = t.statusDone;
       }
 
-      stamps.forEach((btn) => {
+      rewardBanner.classList.toggle("hidden", completed < 5);
+      resetWrap.classList.toggle("hidden", completed === 0);
+
+      let html = "";
+      for (let i = 1; i <= 5; i++) {
+        const entry = loyaltySlots[i - 1];
+        const isReward = i === 5;
+        const isFilled = Boolean(entry);
+        const isNext = i === nextSlot;
+
+        if (isFilled) {
+          const cardClass = isReward
+            ? "loyalty-slot loyalty-slot-reward-unlocked"
+            : "loyalty-slot loyalty-slot-filled";
+          const numClass = isReward
+            ? "bg-white/25 text-white border-white/50"
+            : "bg-[#c59b5f] text-white border-[#b88a44]";
+          const nameClass = isReward ? "text-white font-bold" : "text-[#1d1d1f] font-bold";
+          const dateClass = isReward ? "text-white/85" : "text-[#78592b]";
+
+          html += `
+            <button
+              type="button"
+              data-loyalty-slot="${i}"
+              class="${cardClass} rounded-xl border-2 p-3 flex md:flex-col items-center md:text-center gap-3 md:gap-1.5 min-h-[68px] md:min-h-[118px] justify-between md:justify-center cursor-default"
+              aria-label="${isReward ? 'Coupe 5 Reward' : 'Coupe ' + i} - ${escapeHtml(entry.name)}"
+            >
+              <div class="flex md:flex-col items-center gap-2.5 md:gap-1.5 min-w-0">
+                <span class="w-8 h-8 rounded-full border flex items-center justify-center shrink-0 ${numClass}">
+                  ${
+                    isReward
+                      ? '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>'
+                      : '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>'
+                  }
+                </span>
+                <div class="min-w-0 text-left md:text-center">
+                  <div class="text-[11px] font-semibold uppercase tracking-wide ${dateClass}">
+                    ${isReward ? `5 ★ · ${t.slotRewardLabel}` : `${i}`}
+                  </div>
+                  <div class="text-xs sm:text-[13px] truncate max-w-[160px] md:max-w-[110px] ${nameClass}">
+                    ${escapeHtml(entry.name)}
+                  </div>
+                </div>
+              </div>
+              <span class="text-[10px] font-medium ${dateClass} shrink-0">${escapeHtml(entry.date)}</span>
+            </button>
+          `;
+        } else if (isNext) {
+          html += `
+            <button
+              type="button"
+              data-loyalty-slot="${i}"
+              class="loyalty-slot loyalty-slot-next rounded-xl border-2 border-dashed p-3 flex md:flex-col items-center md:text-center gap-3 md:gap-1.5 min-h-[68px] md:min-h-[118px] justify-between md:justify-center"
+              aria-label="Register haircut ${i}"
+            >
+              <div class="flex md:flex-col items-center gap-2.5 md:gap-1.5">
+                <span class="w-8 h-8 rounded-full bg-[#c59b5f]/15 border border-[#b88a44] text-[#9c7438] font-display-condensed text-lg flex items-center justify-center shrink-0">
+                  ${isReward ? "5★" : i}
+                </span>
+                <div class="text-left md:text-center">
+                  <div class="text-xs font-bold text-[#1d1d1f]">
+                    ${isReward ? t.slotRewardLabel : t.slotEmpty}
+                  </div>
+                  <div class="text-[10px] font-semibold text-[#b88a44]">
+                    ${t.slotTapNext}
+                  </div>
+                </div>
+              </div>
+              <span class="text-lg text-[#b88a44] md:hidden">+</span>
+            </button>
+          `;
+        } else {
+          html += `
+            <button
+              type="button"
+              data-loyalty-slot="${i}"
+              class="loyalty-slot loyalty-slot-locked rounded-xl border border-dashed p-3 flex md:flex-col items-center md:text-center gap-3 md:gap-1.5 min-h-[68px] md:min-h-[118px] justify-between md:justify-center"
+              aria-disabled="true"
+            >
+              <div class="flex md:flex-col items-center gap-2.5 md:gap-1.5">
+                <span class="w-8 h-8 rounded-full bg-black/5 border border-[#c59b5f]/30 text-[#78716c] font-display-condensed text-lg flex items-center justify-center shrink-0">
+                  ${isReward ? "5★" : i}
+                </span>
+                <div class="text-left md:text-center">
+                  <div class="text-xs font-semibold text-[#78716c]">
+                    ${isReward ? t.slotRewardLabel : t.slotEmpty}
+                  </div>
+                  <div class="text-[10px] text-[#a8a29e]">
+                    ${t.slotLocked}
+                  </div>
+                </div>
+              </div>
+              <svg class="w-3.5 h-3.5 text-[#a8a29e] md:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            </button>
+          `;
+        }
+      }
+
+      grid.innerHTML = html;
+
+      grid.querySelectorAll("[data-loyalty-slot]").forEach((btn) => {
         btn.addEventListener("click", () => {
-          const num = parseInt(btn.getAttribute("data-stamp"), 10);
-          setVisits(num);
+          const slotNum = parseInt(btn.getAttribute("data-loyalty-slot"), 10);
+          handleSlotClick(slotNum);
         });
       });
     }
 
-    function initRevealAnimations() {
-      const reveals = document.querySelectorAll(".reveal:not(.is-visible)");
-      if (!("IntersectionObserver" in window)) {
-        reveals.forEach((el) => el.classList.add("is-visible"));
+    function handleSlotClick(slotNum) {
+      const t = TRANSLATIONS[currentLang];
+      const completed = loyaltySlots.length;
+      if (slotNum <= completed) {
+        showToast(t.toastAlreadyFilled);
         return;
       }
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("is-visible");
-              observer.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.1 }
-      );
-      reveals.forEach((el) => observer.observe(el));
+      if (slotNum > completed + 1) {
+        showToast(t.toastSeqLocked(completed + 1));
+        return;
+      }
+      openLoyaltyModal(slotNum);
     }
 
-    let currentLang = "fr";
-    let currentVisits = 4;
-
-    const TRANSLATIONS = {
-      fr: {
-        navHome: "Accueil",
-        navPacks: "Forfaits",
-        navOffers: "Offres",
-        navContact: "Contact",
-        navBook: "Réserver",
-        heroTitle: 'COUPE NETTE, CONTOUR <span class="text-[#c59b5f]">PRÉCIS</span>, STYLE <span class="text-[#c59b5f]">PRO</span>',
-        heroSub: "Découvrez nos forfaits et notre offre fidélité",
-        pack1Title: 'COUPE SIMPLE - <span class="text-[#c59b5f]">30 DH</span>',
-        pack1Desc: "Coupe complète et finitions soignées",
-        pack2Title: 'COUPE + TRAÇAGE - <span class="text-[#b88a44]">40 DH</span>',
-        pack2Desc: "Coupe et traçage net des contours et tempes",
-        pack3Title: 'COUPE + GOMMAGE - <span class="text-[#c59b5f]">50 DH</span>',
-        pack3Desc: "Coupe et gommage visage rafraîchissant",
-        loyaltyTitle: 'OFFRE FIDÉLITÉ : 4 COUPES = LA <span class="text-[#b88a44]">5ÈME MASQUE GRATUIT</span>',
-        loyaltyFreeMask: "Masque<br/>Gratuit",
-        ctaWhatsapp: "Réserver sur WhatsApp",
-        contactHeading: 'NOS RÉSEAUX ET <span class="text-[#c59b5f]">CONTACT</span>',
-        contactSub: "Hay Andalouss, Oujda · Service à domicile disponible",
-        btnContact: "Contacter",
-        btnFollow: "Suivre",
-        footerLoc: "Oujda – Hay Andalouss, Maroc",
-        loyalty5: "5ème visite débloquée : Masque Gratuit !",
-        loyalty4: "4 coupes effectuées · 5ème Masque Gratuit prêt !",
-        loyaltyN: (n) => `${n} / 4 coupes vers votre masque gratuit`,
-        waBookMsg: "Bonjour Golden Hand Barber Shop, je souhaite réserver un rendez-vous.",
-        waServiceMsg: (svc) => `Bonjour Golden Hand Barber Shop, je souhaite réserver : ${svc}.`,
-        openingMsg: (lbl) => `Ouverture de ${lbl}...`
-      },
-      en: {
-        navHome: "Home",
-        navPacks: "Packs",
-        navOffers: "Offers",
-        navContact: "Contact",
-        navBook: "Book",
-        heroTitle: 'CLEAN CUT, SHARP <span class="text-[#c59b5f]">LINEUP</span>, PRO <span class="text-[#c59b5f]">VIBE</span>',
-        heroSub: "Discover our packs & loyalty offer",
-        pack1Title: 'SIMPLE HAIRCUT - <span class="text-[#c59b5f]">30 DH</span>',
-        pack1Desc: "Full haircut & clean finishing",
-        pack2Title: 'HAIRCUT + LINEUP - <span class="text-[#b88a44]">40 DH</span>',
-        pack2Desc: "Haircut + sharp contours & temple lineup",
-        pack3Title: 'HAIRCUT + SCRUB - <span class="text-[#c59b5f]">50 DH</span>',
-        pack3Desc: "Haircut + refreshing facial scrub",
-        loyaltyTitle: 'LOYALTY OFFER: 4 HAIRCUTS = <span class="text-[#b88a44]">5TH FREE FACE MASK</span>',
-        loyaltyFreeMask: "Free<br/>Mask",
-        ctaWhatsapp: "Book on WhatsApp",
-        contactHeading: 'OUR SOCIALS & <span class="text-[#c59b5f]">CONTACT</span>',
-        contactSub: "Hay Andalouss, Oujda · Home service available",
-        btnContact: "Chat",
-        btnFollow: "Follow",
-        footerLoc: "Oujda – Hay Andalouss, Morocco",
-        loyalty5: "5th visit unlocked: Free Face Mask!",
-        loyalty4: "4 haircuts completed · 5th Free Mask ready!",
-        loyaltyN: (n) => `${n} / 4 haircuts toward your free mask`,
-        waBookMsg: "Salam Golden Hand Barber Shop, I would like to book an appointment.",
-        waServiceMsg: (svc) => `Salam Golden Hand Barber Shop, I would like to book: ${svc}.`,
-        openingMsg: (lbl) => `Opening ${lbl}...`
-      },
-      ar: {
-        navHome: "Ra2issiya",
-        navPacks: "L-Packs",
-        navOffers: "L-3orod",
-        navContact: "Tawassol",
-        navBook: "7jez",
-        heroTitle: '7SSANA NQIYA, CONTOUR <span class="text-[#c59b5f]">M9ADD</span>, VIBE <span class="text-[#c59b5f]">PRO</span>',
-        heroSub: "Chouf l-packs dyalna w l-offre dyal l-fidélité",
-        pack1Title: '7SSANA 3ADIYA - <span class="text-[#c59b5f]">30 DH</span>',
-        pack1Desc: "7ssana kamla w finition nqiya",
-        pack2Title: '7SSANA + TRAÇAGE - <span class="text-[#b88a44]">40 DH</span>',
-        pack2Desc: "7ssana + traçage m9add l-jnabe w l-7ya",
-        pack3Title: '7SSANA + GOMMAGE - <span class="text-[#c59b5f]">50 DH</span>',
-        pack3Desc: "7ssana + gommage nqi l-wjah",
-        loyaltyTitle: 'OFFRE FIDÉLITÉ : 7SSEN 4 COUPAT = L-<span class="text-[#b88a44]">5ÈME MASQUE FABOR</span>',
-        loyaltyFreeMask: "Masque<br/>Fabor",
-        ctaWhatsapp: "7jez f WhatsApp",
-        contactHeading: 'L-7ISSABAT DYALNA & <span class="text-[#c59b5f]">TAWASSOL</span>',
-        contactSub: "Hay Andalouss, Oujda · Khadma f dar kayna",
-        btnContact: "Tawassol",
-        btnFollow: "Tab3na",
-        footerLoc: "Oujda – Hay Andalouss, L-Maghrib",
-        loyalty5: "L-5ème coupe mftou7a : Masque Fabor!",
-        loyalty4: "Kmmelti 4 coupat · L-masque fabor wajd!",
-        loyaltyN: (n) => `${n} / 4 coupat bach trba7 masque fabor`,
-        waBookMsg: "Salam Golden Hand Barber Shop, bghit n7jez wa7d l-maw3id.",
-        waServiceMsg: (svc) => `Salam Golden Hand Barber Shop, bghit n7jez: ${svc}.`,
-        openingMsg: (lbl) => `Kayt7all ${lbl}...`
-      }
-    };
-
-    function updateLoyaltyText() {
+    function openLoyaltyModal(slotNum) {
+      pendingSlotNumber = slotNum;
       const t = TRANSLATIONS[currentLang];
-      const statusText = document.getElementById("loyalty-status-text");
-      if (currentVisits === 5) {
-        statusText.textContent = t.loyalty5;
-      } else if (currentVisits === 4) {
-        statusText.textContent = t.loyalty4;
-      } else {
-        statusText.textContent = t.loyaltyN(currentVisits);
-      }
+      document.getElementById("loyalty-modal-title").textContent = t.modalTitle(slotNum);
+      const input = document.getElementById("wa-name-input");
+      input.placeholder = t.modalNamePlaceholder;
+      input.value = savedWaName || "";
+      document.getElementById("confirm-cut-checkbox").checked = false;
+      const errEl = document.getElementById("loyalty-form-error");
+      errEl.classList.add("hidden");
+      errEl.textContent = "";
+
+      const modal = document.getElementById("loyalty-modal");
+      modal.classList.remove("hidden");
+      setTimeout(() => input.focus(), 60);
+    }
+
+    function closeLoyaltyModal() {
+      pendingSlotNumber = null;
+      document.getElementById("loyalty-modal").classList.add("hidden");
+    }
+
+    function initLoyaltySystem() {
+      loadLoyaltyState();
+      renderLoyaltySlots();
+
+      const modal = document.getElementById("loyalty-modal");
+      document.getElementById("loyalty-modal-close").addEventListener("click", closeLoyaltyModal);
+      document.getElementById("loyalty-modal-cancel").addEventListener("click", closeLoyaltyModal);
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) closeLoyaltyModal();
+      });
+
+      document.getElementById("loyalty-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (pendingSlotNumber === null || pendingSlotNumber !== loyaltySlots.length + 1) {
+          closeLoyaltyModal();
+          return;
+        }
+        const t = TRANSLATIONS[currentLang];
+        const nameVal = document.getElementById("wa-name-input").value.trim();
+        const confirmed = document.getElementById("confirm-cut-checkbox").checked;
+        const errEl = document.getElementById("loyalty-form-error");
+
+        if (!nameVal) {
+          errEl.textContent = t.errEmptyName;
+          errEl.classList.remove("hidden");
+          return;
+        }
+        if (!confirmed) {
+          errEl.textContent = t.errNotConfirmed;
+          errEl.classList.remove("hidden");
+          return;
+        }
+
+        const now = new Date();
+        const day = String(now.getDate()).padStart(2, "0");
+        const month = String(now.getMonth() + 1).padStart(2, "0");
+        const dateStr = `${day}/${month}`;
+
+        savedWaName = nameVal;
+        const filledSlot = pendingSlotNumber;
+        loyaltySlots.push({
+          slot: filledSlot,
+          name: nameVal,
+          date: dateStr
+        });
+
+        saveLoyaltyState();
+        closeLoyaltyModal();
+        renderLoyaltySlots();
+        showToast(t.toastSavedSlot(filledSlot));
+
+        // Automatic WhatsApp reward notification when the 5th slot is filled
+        if (filledSlot === 5) {
+          setTimeout(() => {
+            openWhatsApp(WA_REWARD_MSG);
+          }, 350);
+        }
+      });
+
+      document.getElementById("btn-claim-reward").addEventListener("click", () => {
+        openWhatsApp(WA_REWARD_MSG);
+      });
+
+      // Reset card modal
+      const resetModal = document.getElementById("reset-modal");
+      document.getElementById("btn-reset-loyalty").addEventListener("click", () => {
+        resetModal.classList.remove("hidden");
+      });
+      document.getElementById("reset-modal-cancel").addEventListener("click", () => {
+        resetModal.classList.add("hidden");
+      });
+      resetModal.addEventListener("click", (e) => {
+        if (e.target === resetModal) resetModal.classList.add("hidden");
+      });
+      document.getElementById("reset-modal-confirm").addEventListener("click", () => {
+        loyaltySlots = [];
+        saveLoyaltyState();
+        resetModal.classList.add("hidden");
+        renderLoyaltySlots();
+        showToast(TRANSLATIONS[currentLang].toastCardReset);
+      });
     }
 
     function setLanguage(lang) {
@@ -832,8 +1352,11 @@
         }
       });
 
-      updateLoyaltyText();
-      try { localStorage.setItem("gh_lang", lang); } catch (e) {}
+      const nameInput = document.getElementById("wa-name-input");
+      if (nameInput) nameInput.placeholder = t.modalNamePlaceholder;
+
+      renderLoyaltySlots();
+      try { localStorage.setItem(LANG_STORAGE_KEY, lang); } catch (e) {}
     }
 
     function initLanguageSwitcher() {
@@ -842,9 +1365,10 @@
           setLanguage(btn.getAttribute("data-lang-btn"));
         });
       });
-      let saved = "fr";
-      try { saved = localStorage.getItem("gh_lang") || "fr"; } catch (e) {}
-      setLanguage(TRANSLATIONS[saved] ? saved : "fr");
+      // Always default to Darija ("ar") for every new visitor
+      let saved = "ar";
+      try { saved = localStorage.getItem(LANG_STORAGE_KEY) || "ar"; } catch (e) {}
+      setLanguage(TRANSLATIONS[saved] ? saved : "ar");
     }
 
     function initMobileMenu() {
@@ -866,12 +1390,32 @@
       });
     }
 
+    function initRevealAnimations() {
+      const reveals = document.querySelectorAll(".reveal:not(.is-visible)");
+      if (!("IntersectionObserver" in window)) {
+        reveals.forEach((el) => el.classList.add("is-visible"));
+        return;
+      }
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.1 }
+      );
+      reveals.forEach((el) => observer.observe(el));
+    }
+
     document.addEventListener("DOMContentLoaded", () => {
       initShopConfig();
       initMobileMenu();
+      initLoyaltySystem();
       initLanguageSwitcher();
       initDeepLinks();
-      initLoyaltyPreview();
       initRevealAnimations();
     });
   </script>
